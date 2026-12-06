@@ -1,0 +1,37 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
+}
+def mc = project.property('mc')
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "stones" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+sourceSets.main.java.srcDir 'src/compat-modern/java'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fapi}"
+}
+
+processResources {
+    def props = [version: "${project.version}+b22", minecraft_dep: "~${mc}", java_dep: ">=25"]
+    inputs.properties props
+    filesMatching("fabric.mod.json") { expand props }
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}

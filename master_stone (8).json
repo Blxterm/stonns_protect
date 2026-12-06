@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "stones:red_stone",
+    "stones:yellow_stone",
+    "stones:green_stone",
+    "stones:black_stone",
+    "stones:blue_stone",
+    "stones:purple_stone"
+  ],
+  "result": {
+    "id": "stones:master_stone",
+    "count": 1
+  }
+}

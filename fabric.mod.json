@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stones",
+  "version": "${version}",
+  "name": "Stones",
+  "description": "Six infinite-effect stones and a meteor event.",
+  "authors": [
+    "Aliahmedme88"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.aliahmed.stones.StonesMod"
+    ],
+    "client": [
+      "com.aliahmed.stones.StonesClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${minecraft_dep}",
+    "java": "${java_dep}",
+    "fabric-api": "*"
+  }
+}
